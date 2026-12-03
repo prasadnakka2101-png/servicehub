@@ -1,0 +1,52 @@
+{% extends 'common.html' %}
+{% block content %}
+<h2>Customer Booking Requests</h2>
+
+<table>
+    <tr>
+        <th>Customer</th>
+        <th>Service</th>
+        <th>Date</th>
+        <th>Time Slot</th>
+        <th>Address</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    {% for booking in bookings %}
+    <tr>
+        <td>
+            {{ booking.customer.username }}
+            {% if booking.status == 'accepted' %}<br>Phone: {{ booking.customer.phone }}{% endif %}
+        </td>
+        <td>{{ booking.service.category.name }}</td>
+        <td>{{ booking.date }}</td>
+        <td>{{ booking.time_slot }}</td>
+        <td>{{ booking.address }}</td>
+        <td>{{ booking.status }}</td>
+        <td>
+            {% if booking.status == 'pending' %}
+                <form method="post" action="{% url 'update_status' booking.id 'accepted' %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit">Accept</button>
+                </form>
+                <form method="post" action="{% url 'update_status' booking.id 'rejected' %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit">Reject</button>
+                </form>
+            {% elif booking.status == 'accepted' %}
+                <form method="post" action="{% url 'update_status' booking.id 'completed' %}">
+                    {% csrf_token %}
+                    <button type="submit">Mark Completed</button>
+                </form>
+            {% else %}
+                No Action
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">No booking requests found.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'common.html' %}
+{% load static %}
+{% block content %}
+<h1>Welcome to ServiceHub</h1>
+
+<img src="{% static 'images/home_repair.jpg' %}" alt="Home repair services" class="home-image" />
+<p>Find, compare and book trusted local service providers.</p>
+
+<h2>Choose a service</h2>
+<table>
+    <tr>
+        <th>Category</th>
+        <th>Action</th>
+    </tr>
+    {% for category in categories %}
+    <tr>
+        <td>{{ category.name }}</td>
+        <td><a href="{% url 'provider_list' category.id %}">View providers</a></td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No categories available yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>How it works</h2>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>What happens</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Pick a category and compare providers by price, experience and rating.</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Choose a date and time slot, then send your booking request.</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>The provider accepts the job, and after it is done you leave a rating.</td>
+    </tr>
+</table>
+
+<h2>Your account</h2>
+{% if not request.session.user_id %}
+    <p><a href="{% url 'signup' %}">Sign up</a> or <a href="{% url 'login' %}">log in</a> to book or offer services.</p>
+{% elif request.session.role == 'provider' %}
+    <table>
+        <tr>
+            <td><a href="{% url 'my_services' %}">My Services</a></td>
+            <td><a href="{% url 'add_service' %}">Add Service</a></td>
+            <td><a href="{% url 'provider_requests' %}">Incoming Requests</a></td>
+            <td><a href="{% url 'edit_profile' %}">Edit Profile</a></td>
+        </tr>
+    </table>
+{% else %}
+    <table>
+        <tr>
+            <td><a href="{% url 'my_bookings' %}">My Bookings</a></td>
+            <td><a href="{% url 'edit_profile' %}">Edit Profile</a></td>
+        </tr>
+    </table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% load static %}
+<header>
+    <nav>
+        <a class="logo-link" href="{% url 'home' %}">
+            <img src="{% static 'images/ServiceHubLogo.png' %}" alt="ServiceHub" class="servicehub-logo" height="40px" width="auto">
+        </a>
+
+        <a href="{% url 'home' %}">Home</a>
+
+        {% if request.session.user_id %}
+            <span class="welcome-text">Hello, {{ request.session.username }}</span>
+
+            {% if request.session.role == 'provider' %}
+                <a href="{% url 'my_services' %}">My Services</a>
+                <a href="{% url 'add_service' %}">Add Service</a>
+                <a href="{% url 'provider_requests' %}">Requests</a>
+            {% else %}
+                <a href="{% url 'my_bookings' %}">My Bookings</a>
+            {% endif %}
+
+            <a href="{% url 'edit_profile' %}">Edit Profile</a>
+            <a href="{% url 'logout' %}" class="logout-button">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Signup</a>
+        {% endif %}
+    </nav>
+</header>

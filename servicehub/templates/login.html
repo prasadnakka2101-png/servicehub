@@ -1,0 +1,25 @@
+{% extends 'common.html' %}
+{% block content %}
+<h2>Log In</h2>
+<form method="post">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <td>Username</td>
+            <td>{{ form.username }}</td>
+            <td>{{ form.username.errors }}</td>
+        </tr>
+        <tr>
+            <td>Password</td>
+            <td>{{ form.password }}</td>
+            <td>{{ form.password.errors }}</td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <button type="submit">Login</button>
+            </td>
+        </tr>
+    </table>
+</form>
+<p>Don't have an account? <a href="{% url 'signup' %}">Sign up here</a></p>
+{% endblock %}

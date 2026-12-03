@@ -1,0 +1,26 @@
+{% extends 'common.html' %}
+{% block content %}
+<h2>Edit {{ service.category.name }} Service</h2>
+<p>After you save, the admin needs to approve it again.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <td>Price</td>
+            <td>{{ form.price }}{{ form.price.errors }}</td>
+        </tr>
+        <tr>
+            <td>Experience (Years)</td>
+            <td>{{ form.experience_years }}{{ form.experience_years.errors }}</td>
+        </tr>
+        <tr>
+            <td>Description</td>
+            <td>{{ form.description }}{{ form.description.errors }}</td>
+        </tr>
+        <tr>
+            <td colspan="2"><button type="submit">Save Changes</button></td>
+        </tr>
+    </table>
+</form>
+{% endblock %}

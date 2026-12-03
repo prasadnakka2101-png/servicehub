@@ -1,0 +1,30 @@
+{% extends 'common.html' %}
+{% block content %}
+<h2>Book Service: {{ service.category.name }} (Provider: {{ service.provider.username }})</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <td>Date</td>
+            <td>{{ form.date }}</td>
+            <td>{{ form.date.errors }}</td>
+        </tr>
+        <tr>
+            <td>Time Slot</td>
+            <td>{{ form.time_slot }}</td>
+            <td>{{ form.time_slot.errors }}</td>
+        </tr>
+        <tr>
+            <td>Address</td>
+            <td>{{ form.address }}</td>
+            <td>{{ form.address.errors }}</td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <button type="submit">Confirm Booking</button>
+            </td>
+        </tr>
+    </table>
+</form>
+{% endblock %}

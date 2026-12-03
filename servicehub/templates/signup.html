@@ -1,0 +1,45 @@
+{% extends 'common.html' %}
+{% block content %}
+<h2>Create an Account</h2>
+<form method="post">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <td>Username</td>
+            <td>{{ form.username }}</td>
+            <td>{{ form.username.errors }}</td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td>{{ form.email }}</td>
+            <td>{{ form.email.errors }}</td>
+        </tr>
+        <tr>
+            <td>Password</td>
+            <td>{{ form.password }}</td>
+            <td>{{ form.password.errors }}</td>
+        </tr>
+        <tr>
+            <td>Role</td>
+            <td>{{ form.role }}</td>
+            <td>{{ form.role.errors }}</td>
+        </tr>
+        <tr>
+            <td>Phone</td>
+            <td>{{ form.phone }}</td>
+            <td>{{ form.phone.errors }}</td>
+        </tr>
+        <tr>
+            <td>Area</td>
+            <td>{{ form.area }}</td>
+            <td>{{ form.area.errors }}</td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <button type="submit">Sign Up</button>
+            </td>
+        </tr>
+    </table>
+</form>
+<p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+{% endblock %}

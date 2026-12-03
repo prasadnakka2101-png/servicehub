@@ -1,0 +1,201 @@
+/* ========== WHOLE PAGE ========== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: aliceblue;
+    color: darkslategray;
+}
+
+
+/* ========== TOP MENU ========== */
+header {
+    background: linear-gradient(to right, royalblue, dodgerblue);
+    padding: 10px 24px;
+    box-shadow: 0 2px 6px steelblue;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+nav a:hover {
+    background-color: midnightblue;
+}
+
+.logo-link {
+    padding: 0;
+    margin-right: 12px;
+}
+
+.home-image {
+    height: 450px;
+    width: 750px;
+}
+
+
+.welcome-text {
+    color: gold;
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+.logout-button {
+    color: lightpink;
+}
+
+
+/* ========== MAIN WHITE BOX ========== */
+main {
+    max-width: 950px;
+    min-height: 400px;
+    margin: 25px auto;
+    padding: 25px 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px lightsteelblue;
+}
+
+h1 {
+    color: midnightblue;
+    border-bottom: 3px solid dodgerblue;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+h2 {
+    color: royalblue;
+    border-left: 5px solid dodgerblue;
+    padding-left: 10px;
+    margin: 25px 0 10px 0;
+}
+
+h3 {
+    color: midnightblue;
+}
+
+main a {
+    color: royalblue;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+main a:hover {
+    text-decoration: underline;
+}
+
+.banner-image {
+    max-width: 420px;
+    width: 100%;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+
+/* ========== TABLES ========== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid lightsteelblue;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: royalblue;
+    color: white;
+}
+
+tr:nth-child(even) td {
+    background-color: aliceblue;
+}
+
+tr:hover td {
+    background-color: lightcyan;
+}
+
+form table {
+    width: auto;
+}
+
+form th, form td, form tr:hover td {
+    border: none;
+    padding: 6px 12px 6px 0;
+    background-color: transparent;
+}
+
+
+/* ========== FORMS ========== */
+input, select, textarea {
+    padding: 8px;
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+    border: 1px solid lightsteelblue;
+    border-radius: 6px;
+}
+
+.errorlist {
+    color: crimson;
+    list-style: none;
+    padding: 0;
+    margin: 4px 0;
+}
+
+
+/* ========== BUTTONS ========== */
+button {
+    padding: 9px 18px;
+    background-color: dodgerblue;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: royalblue;
+}
+
+button[data-confirm] {
+    background-color: crimson;
+}
+
+
+/* ========== MESSAGE BOX ========== */
+.message-box {
+    background-color: honeydew;
+    color: darkgreen;
+    border: 1px solid seagreen;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+}
+
+
+/* ========== FOOTER ========== */
+footer {
+    background-color: midnightblue;
+    color: lightsteelblue;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+footer p {
+    margin: 5px 0;
+}

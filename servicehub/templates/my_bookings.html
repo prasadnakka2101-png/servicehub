@@ -1,0 +1,47 @@
+{% extends 'common.html' %}
+{% block content %}
+<h2>My Bookings</h2>
+
+<table>
+    <tr>
+        <th>Service</th>
+        <th>Provider</th>
+        <th>Date</th>
+        <th>Time Slot</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.service.category.name }}</td>
+        <td>
+            {{ booking.service.provider.username }}
+            {% if booking.status == 'accepted' %}<br>Phone: {{ booking.service.provider.phone }}{% endif %}
+        </td>
+        <td>{{ booking.date }}</td>
+        <td>{{ booking.time_slot }}</td>
+        <td>{{ booking.status }}</td>
+        <td>
+            {% if booking.status == 'pending' or booking.status == 'accepted' %}
+                <form method="post" action="{% url 'cancel_booking' booking.id %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit" data-confirm="Cancel this booking?">Cancel</button>
+                </form>
+            {% endif %}
+
+            {% if booking.status == 'completed' %}
+                {% if booking.review %}
+                    Rated {{ booking.review.rating }} / 5
+                {% else %}
+                    <a href="{% url 'add_review' booking.id %}">Add Review</a>
+                {% endif %}
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">No bookings found.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

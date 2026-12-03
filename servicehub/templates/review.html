@@ -1,0 +1,24 @@
+{% extends 'common.html' %}
+{% block content %}
+<h2>Write a Review</h2>
+<form method="post">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <td>Rating</td>
+            <td>{{ form.rating }}</td>
+            <td>{{ form.rating.errors }}</td>
+        </tr>
+        <tr>
+            <td>Comment</td>
+            <td>{{ form.comment }}</td>
+            <td>{{ form.comment.errors }}</td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <button type="submit">Submit Review</button>
+            </td>
+        </tr>
+    </table>
+</form>
+{% endblock %}
